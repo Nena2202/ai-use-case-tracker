@@ -9,7 +9,7 @@ function Tab({ to, children }) {
       end
       className={({ isActive }) =>
         `rounded-lg px-3 py-1.5 text-sm font-medium transition ${
-          isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+          isActive ? 'bg-white/15 text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white'
         }`
       }
     >
@@ -29,9 +29,9 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="border-b border-slate-200 bg-white text-slate-900">
+      <header className="border-b border-white/10 bg-anthracite text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
-          <NavLink to="/" className="flex items-center gap-2 font-semibold text-slate-900">
+          <NavLink to="/" className="flex items-center gap-2 font-semibold text-white">
             <img src="/favicon.svg" alt="" className="h-7 w-7" />
             AI Use-Case Tracker
           </NavLink>
@@ -42,8 +42,8 @@ export default function Layout() {
           </nav>
           <div className="ml-auto flex items-center gap-3">
             <div className="text-right text-sm leading-tight">
-              <div className="font-medium text-slate-800">{profile?.full_name || user?.email}</div>
-              <div className="text-xs text-slate-500 capitalize">{profile?.role ?? 'employee'}</div>
+              <div className="font-medium text-white">{profile?.full_name || user?.email}</div>
+              <div className="text-xs text-slate-400 capitalize">{profile?.role ?? 'employee'}</div>
             </div>
             <button onClick={handleLogout} className="btn-secondary">
               Log out
