@@ -54,7 +54,7 @@ export default function Review() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight">Review use cases</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-anthracite">Review use cases</h1>
         <p className="mt-1 text-sm text-slate-400">All use cases from all employees. Set a status and leave a comment.</p>
       </div>
 
