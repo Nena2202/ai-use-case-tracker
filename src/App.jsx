@@ -7,6 +7,7 @@ import MyUseCases from './pages/MyUseCases'
 import NewUseCase from './pages/NewUseCase'
 import EditUseCase from './pages/EditUseCase'
 import Review from './pages/Review'
+import Dashboard from './pages/Dashboard'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="/use-cases/:id/edit" element={<EditUseCase />} />
           <Route element={<ProtectedRoute requireManager />}>
             <Route path="/review" element={<Review />} />
+            <Route path="/dashboard" element={<Dashboard />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Route>
