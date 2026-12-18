@@ -41,7 +41,7 @@ export default function MyUseCases() {
     <div>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">My use cases</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-anthracite">My use cases</h1>
           <p className="mt-1 text-sm text-slate-400">The ways you use AI at work, newest first.</p>
         </div>
         <Link to="/use-cases/new" className="btn-primary">+ New use case</Link>

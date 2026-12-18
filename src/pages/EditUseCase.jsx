@@ -44,7 +44,7 @@ export default function EditUseCase() {
   return (
     <div className="mx-auto max-w-3xl">
       <div className="mb-6 flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold tracking-tight">Edit use case</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-anthracite">Edit use case</h1>
         <StatusBadge status={useCase.status} />
       </div>
       {useCase.manager_comment && (
