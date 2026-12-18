@@ -6,6 +6,10 @@ hours per week AI saves, by tool and by department.
 ## Stack
 
 - **Frontend:** Vite + React 19 + React Router 7, Tailwind CSS v4 (via `@tailwindcss/vite`)
+- **Language:** existing app code is JavaScript (`.jsx`); TypeScript (`.tsx`) is set up and used
+  for shadcn-style components in `src/components/ui/` (`npx tsc -b` type-checks)
+- **shadcn:** `components.json` (style new-york, lucide icons); `cn()` in `src/lib/utils.ts`;
+  `@/` is an alias for `src/` (vite.config.js + tsconfig.json)
 - **Backend:** Supabase (Postgres, Auth with email + password, Row Level Security)
 - **Client:** `@supabase/supabase-js`, using only the anon (publishable) key
 - **Hosting:** Netlify (auto-deploys `main`), Supabase free tier
@@ -20,6 +24,8 @@ npm run build        # production build into dist/
 npm run preview      # serve the production build locally
 npm run lint         # ESLint
 npm test             # unit tests for the dashboard numbers (src/lib/stats.test.js)
+npx tsc -b           # type-check the TypeScript files
+npx shadcn@latest add <component>   # adds a shadcn component to src/components/ui/
 bash supabase/tests/run.sh   # run the database security tests on a throwaway local Postgres
 ```
 
@@ -36,6 +42,9 @@ src/
   context/AuthContext.jsx session + profile (role) for the whole app
   components/            Layout, Footer, ProtectedRoute, UseCaseForm, ReviewItem, StatusBadge,
                          StatCard, BreakdownTable...
+  components/ui/         shadcn-style components (TSX), e.g. prisma-hero.tsx (+ .demo.tsx,
+                         previewed at the public route /prisma)
+  lib/utils.ts           cn() class-name helper used by shadcn components
   pages/                 Login, Signup, MyUseCases, NewUseCase, EditUseCase, Review, Dashboard
 public/_redirects        SPA fallback for Netlify: /* /index.html 200
 supabase/migrations/     schema, triggers, RLS policies (run in order in the SQL editor)
