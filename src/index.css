@@ -24,3 +24,12 @@
 @utility card {
   @apply rounded-xl border border-slate-200 bg-white shadow-sm;
 }
+
+/* App background: soft indigo-to-sky gradient, fixed behind every screen */
+body {
+  background-color: #f5f7fc;
+  background-image:
+    radial-gradient(60rem 40rem at 0% 0%, rgb(224 231 255 / 0.9), transparent 70%),
+    radial-gradient(50rem 36rem at 100% 100%, rgb(224 242 254 / 0.8), transparent 70%);
+  background-attachment: fixed;
+}
