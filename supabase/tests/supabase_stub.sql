@@ -36,8 +36,7 @@ create function auth.uid() returns uuid language sql stable as $$
 $$;
 grant execute on function auth.uid() to anon, authenticated, service_role;
 
--- Supabase's default grants: API roles get table privileges, RLS decides
+-- Like newer Supabase projects: the API roles can use the schema but get
+-- NO automatic privileges on new tables, so the migrations must GRANT them
+-- (0005). Functions keep PUBLIC's default EXECUTE, as in Postgres.
 grant usage on schema public to anon, authenticated, service_role;
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
