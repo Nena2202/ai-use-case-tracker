@@ -19,6 +19,7 @@ npm run dev          # local dev server on http://localhost:5173
 npm run build        # production build into dist/
 npm run preview      # serve the production build locally
 npm run lint         # ESLint
+npm test             # unit tests for the dashboard numbers (src/lib/stats.test.js)
 bash supabase/tests/run.sh   # run the database security tests on a throwaway local Postgres
 ```
 
@@ -30,15 +31,17 @@ src/
   App.jsx                route table
   config.js              GitHub URL, demo manager login, AI tools, statuses
   lib/supabase.js        the single Supabase client
-  lib/stats.js           pure functions that compute the dashboard numbers
+  lib/stats.js           pure functions that compute the dashboard numbers (+ stats.test.js)
+  lib/useDepartments.js  departments for dropdowns and filters
   context/AuthContext.jsx session + profile (role) for the whole app
-  components/            Layout, Footer, ProtectedRoute, UseCaseForm, StatusBadge, StatCard...
+  components/            Layout, Footer, ProtectedRoute, UseCaseForm, ReviewItem, StatusBadge,
+                         StatCard, BreakdownTable...
   pages/                 Login, Signup, MyUseCases, NewUseCase, EditUseCase, Review, Dashboard
 public/_redirects        SPA fallback for Netlify: /* /index.html 200
 supabase/migrations/     schema, triggers, RLS policies (run in order in the SQL editor)
 supabase/seed.sql        sample employees and use cases for the dashboard
 supabase/tests/          SQL tests for every security rule + run.sh
-.claude/skills/          custom Claude Code skills for this project
+.claude/skills/          custom skills: new-dashboard-card, add-ai-tool
 ```
 
 ## Database tables
@@ -73,4 +76,6 @@ Allowed `ai_tool` values: ChatGPT, Claude, Copilot, Gemini, Other. They are list
    messages that say what changed, merge into `main` through a pull request.
 8. `.env` is never committed; keep `.env.example` in sync with the variables the app reads.
 9. Keep UI simple: Tailwind utility classes, no extra UI libraries without a reason.
-10. Run `npm run build` and `npm run lint` before declaring a task done.
+10. Run `npm test`, `npm run lint` and `npm run build` before declaring a task done.
+11. To add a dashboard number use the `new-dashboard-card` skill; to add an AI tool use
+    `add-ai-tool`.
