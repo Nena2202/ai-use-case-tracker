@@ -29,7 +29,7 @@ export default function Dashboard() {
     <div>
       <div className="mb-6">
         <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
-        <p className="mt-1 text-sm text-slate-500">How much time AI saves the company. Hours count only use cases with status In use.</p>
+        <p className="mt-1 text-sm text-slate-400">How much time AI saves the company. Hours count only use cases with status In use.</p>
       </div>
       <ErrorMessage>{error}</ErrorMessage>
       {useCases === null && !error && <Spinner />}

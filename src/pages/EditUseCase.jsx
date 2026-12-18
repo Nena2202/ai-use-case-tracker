@@ -48,12 +48,12 @@ export default function EditUseCase() {
         <StatusBadge status={useCase.status} />
       </div>
       {useCase.manager_comment && (
-        <div className="mb-4 rounded-lg border-l-4 border-indigo-300 bg-indigo-50/60 px-3 py-2 text-sm text-indigo-900">
+        <div className="mb-4 rounded-lg border-l-4 border-indigo-300 bg-indigo-50 px-3 py-2 text-sm text-indigo-900">
           <span className="font-medium">Manager comment: </span>{useCase.manager_comment}
         </div>
       )}
       <UseCaseForm initial={useCase} submitLabel="Save changes" onSubmit={save} />
-      <p className="mt-3 text-xs text-slate-500">The status and the manager comment are set by a manager.</p>
+      <p className="mt-3 text-xs text-slate-400">The status and the manager comment are set by a manager.</p>
     </div>
   )
 }

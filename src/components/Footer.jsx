@@ -2,7 +2,7 @@ import { GITHUB_REPO_URL } from '../config'
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-slate-200 bg-white">
+    <footer className="mt-auto border-t border-slate-800 bg-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-sm text-slate-500">
         <span>AI Use-Case Tracker</span>
         <a
