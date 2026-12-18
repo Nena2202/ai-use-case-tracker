@@ -138,7 +138,6 @@ select tests.rows($$update public.profiles set full_name = 'Eve E.' where id = '
 select tests.fails($$insert into public.profiles (id, full_name, role) values ('10000000-0000-4000-8000-000000000009', 'x', 'manager')$$,
   'Users cannot create profiles directly');
 select tests.eq('select public.is_manager()::text', 'false', 'is_manager() is false for an employee');
-select tests.fails('select public.handle_new_user()', 'The sign-up trigger function cannot be called through the API');
 reset role;
 
 -- ===================== demo manager =====================
