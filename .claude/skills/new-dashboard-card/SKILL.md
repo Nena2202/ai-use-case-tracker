@@ -20,8 +20,9 @@ Never add a separate Supabase query per card.
    - Signature: `(useCases, ...lookups) => value`. No Supabase, no React, no dates from `Date.now()`.
    - Input rows have: `status`, `ai_tool`, `hours_saved_per_week` (may be a string: wrap
      in `Number()`), `department_id`, `departments: { name } | null`.
-   - Breakdowns return an array of `{ label, value, ... }` sorted by `value` desc, then
-     `label` asc, and include zero rows for known categories (statuses, tools, departments).
+   - Breakdowns return an array of `{ label, value, extra? }` sorted by `value` desc, then
+     `label` asc (statuses keep the workflow order Idea → Rejected instead), and include
+     zero rows for known categories (statuses, tools, departments).
    - Round hours with `round1()` only at the end.
 
 3. **Add a test to `src/lib/stats.test.js`** using the shared `SAMPLE` rows, with the
