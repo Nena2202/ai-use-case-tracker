@@ -5,6 +5,12 @@ week AI saves the company, by tool and by department.
 
 **Stack:** Vite + React + Tailwind CSS + supabase-js · Supabase (Postgres, Auth, RLS) · Netlify
 
+## Screenshots
+
+| Dashboard | Review |
+| --- | --- |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Review](docs/screenshots/review.png) |
+
 ## Features
 
 | Role | Can do |
