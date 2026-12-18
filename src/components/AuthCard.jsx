@@ -9,7 +9,7 @@ export default function AuthCard({ title, subtitle, children }) {
           <div className="mb-6 flex flex-col items-center text-center">
             <img src="/favicon.svg" alt="" className="mb-3 h-11 w-11" />
             <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-            {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+            {subtitle && <p className="mt-1 text-sm text-slate-400">{subtitle}</p>}
           </div>
           {children}
         </div>
