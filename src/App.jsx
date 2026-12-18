@@ -3,6 +3,9 @@ import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
+import MyUseCases from './pages/MyUseCases'
+import NewUseCase from './pages/NewUseCase'
+import EditUseCase from './pages/EditUseCase'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -12,7 +15,9 @@ export default function App() {
       <Route path="/signup" element={<Signup />} />
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
-          <Route path="/" element={<p className="text-slate-600">You are logged in.</p>} />
+          <Route path="/" element={<MyUseCases />} />
+          <Route path="/use-cases/new" element={<NewUseCase />} />
+          <Route path="/use-cases/:id/edit" element={<EditUseCase />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Route>
