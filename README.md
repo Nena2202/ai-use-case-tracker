@@ -73,7 +73,7 @@ npm test                  # dashboard number tests
 
 ## Deploy to Netlify
 
-1. Push the repository to GitHub and set `GITHUB_REPO_URL` in `src/config.js` (footer link).
+1. The repository is https://github.com/Nena2202/ai-use-case-tracker (footer link: `GITHUB_REPO_URL` in `src/config.js`).
 2. Netlify → **Add new site → Import an existing project →** pick the GitHub repo.
    Build command `npm run build`, publish directory `dist` (already in `netlify.toml`).
 3. **Site configuration → Environment variables:** add `VITE_SUPABASE_URL` and

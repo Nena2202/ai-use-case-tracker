@@ -1,5 +1,5 @@
 // App-wide constants. Edit GITHUB_REPO_URL once the GitHub repository exists.
-export const GITHUB_REPO_URL = 'https://github.com/YOUR-GITHUB-USERNAME/ai-use-case-tracker'
+export const GITHUB_REPO_URL = 'https://github.com/Nena2202/ai-use-case-tracker'
 
 // Demo manager shown on the login page so the grader can test both roles.
 // Create this account by signing up in the app, then set its role to
