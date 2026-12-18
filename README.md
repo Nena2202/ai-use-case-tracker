@@ -55,7 +55,7 @@ npm test                  # dashboard number tests
 
 1. Create a free project at supabase.com.
 2. **Authentication → Sign In / Providers → Email:** turn **off** "Confirm email".
-3. **SQL editor:** run the files in `supabase/migrations/` in order (0001, 0002, 0003).
+3. **SQL editor:** run the files in `supabase/migrations/` in order (0001, 0002, 0003, 0005).
 4. **SQL editor:** run `supabase/seed.sql` (5 sample employees, 12 use cases in 5 departments).
 5. **Project settings → API:** copy the Project URL and the `anon` / publishable key into `.env`.
 

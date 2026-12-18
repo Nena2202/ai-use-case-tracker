@@ -61,7 +61,9 @@ Allowed `ai_tool` values: ChatGPT, Claude, Copilot, Gemini, Other. They are list
 
 1. **Security lives in the database.** Every permission rule is enforced by RLS policies or
    triggers in `supabase/migrations/`. Hiding a button is never the fix for an access problem.
-2. RLS stays enabled on every table. Never add a policy that lets a user read or change
+2. Every table the app uses needs an explicit GRANT to `authenticated` (newer Supabase
+   projects give API roles no automatic table access; see migration 0005). `anon` gets
+   nothing. RLS stays enabled on every table. Never add a policy that lets a user read or change
    another user's use case unless they are a manager (`public.is_manager()`).
 3. Employees can never change `status` or `manager_comment`; nobody can change their own
    `role` through the API. These are enforced by triggers; do not weaken them.

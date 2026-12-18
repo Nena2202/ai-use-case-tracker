@@ -76,9 +76,9 @@ select tests.eq($$select count(*)::text from pg_class c join pg_namespace n on n
 
 -- ===================== anonymous visitor =====================
 set role anon;
-select tests.eq('select count(*)::text from public.use_cases', '0', 'Anon cannot read use cases');
-select tests.eq('select count(*)::text from public.profiles', '0', 'Anon cannot read profiles');
-select tests.eq('select count(*)::text from public.departments', '0', 'Anon cannot read departments');
+select tests.fails('select count(*) from public.use_cases', 'Anon cannot read use cases');
+select tests.fails('select count(*) from public.profiles', 'Anon cannot read profiles');
+select tests.fails('select count(*) from public.departments', 'Anon cannot read departments');
 select tests.fails($$insert into public.use_cases (user_id, title, problem, ai_tool)
   values ('10000000-0000-4000-8000-000000000001', 'x', 'y', 'Claude')$$, 'Anon cannot create a use case');
 reset role;
