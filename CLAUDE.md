@@ -36,6 +36,8 @@ src/
   context/AuthContext.jsx session + profile (role) for the whole app
   components/            Layout, Footer, ProtectedRoute, UseCaseForm, ReviewItem, StatusBadge,
                          StatCard, BreakdownTable...
+  components/ui/         shadcn-style components (TypeScript), e.g. sign-in-page.tsx (LoginPage)
+  lib/utils.ts           cn() helper for shadcn components
   pages/                 Login, Signup, MyUseCases, NewUseCase, EditUseCase, Review, Dashboard
 public/_redirects        SPA fallback for Netlify: /* /index.html 200
 supabase/migrations/     schema, triggers, RLS policies (run in order in the SQL editor)
@@ -78,6 +80,8 @@ Allowed `ai_tool` values: ChatGPT, Claude, Copilot, Gemini, Other. They are list
    messages that say what changed, merge into `main` through a pull request.
 8. `.env` is never committed; keep `.env.example` in sync with the variables the app reads.
 9. Keep UI simple: Tailwind utility classes, no extra UI libraries without a reason.
+   Copied shadcn components go in `src/components/ui/` (import with `@/components/ui/...`);
+   app pages stay `.jsx`. Run `npx tsc -b` after changing a `.ts`/`.tsx` file.
 10. Run `npm test`, `npm run lint` and `npm run build` before declaring a task done.
 11. To add a dashboard number use the `new-dashboard-card` skill; to add an AI tool use
     `add-ai-tool`.
